@@ -6,6 +6,9 @@
 // - Appends what it added to data/reviews-log.json, so the clinic's daily design job knows what is new.
 //
 // Run: GOOGLE_PLACES_KEY=... node scripts/update-reviews.mjs   (add --dry to print without writing)
+// From Google Maps (newest first, catches more than the API's 5): run scripts/maps-reviews.browser.js in the
+// Maps reviews panel, save its JSON, then: node scripts/update-reviews.mjs --sample <that.json>
+// Reviews by staff or duplicates go in data/reviews-skip.json (author names or review texts) and are never added.
 // Offline test: node scripts/update-reviews.mjs --sample <place.json> --dry  (same shape as the API response)
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
@@ -58,11 +61,13 @@ let html = readFileSync(PAGE, "utf8");
 if (!html.includes(START) || !html.includes(END)) throw new Error("AUTO-REVIEWS markers missing in index.html");
 
 const pageText = norm(html);
+const skip = existsSync("data/reviews-skip.json") ? JSON.parse(readFileSync("data/reviews-skip.json", "utf8")).map(norm) : [];
 const fresh = [];
 for (const rv of place.reviews || []) {
   const text = norm(rv.originalText?.text || rv.text?.text || "");
   const stars = Math.round(rv.rating || 0);
   if (!text || stars < MIN_STARS) continue;
+  if (skip.includes(norm(rv.authorAttribution?.displayName || "")) || skip.includes(text)) continue;
   if (pageText.includes(norm(esc(text)))) continue; // already on the site (added by hand or earlier)
   fresh.push({
     id: rv.name,
