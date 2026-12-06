@@ -262,6 +262,7 @@ form.addEventListener("submit", (e) => {
     // Some embedded viewers block window.open, so always leave a real link to tap as well.
     const url = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
     const win = window.open(url, "_blank", "noopener");
+    if (window.gtag) gtag("event", "contact", { method: "whatsapp_form" }); // booking form sent
     status.innerHTML = "";
     status.append(win ? "فُتح واتساب برسالة الحجز، أرسلها وسنؤكد لك الموعد. إن لم يُفتح: " : "رسالة الحجز جاهزة: ");
     const a = Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener", textContent: "افتح واتساب وأرسلها" });
@@ -331,6 +332,11 @@ if (hasGsap) {
   addEventListener("load", () => ScrollTrigger.refresh());
 }
 
+// Count taps on WhatsApp and phone links in Google Analytics (event "contact", method whatsapp/phone).
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href*="wa.me"], a[href^="tel:"]');
+  if (a && window.gtag) gtag("event", "contact", { method: a.href.startsWith("tel:") ? "phone" : "whatsapp" });
+});
 // Time-limited items (like the Black Friday offer) carry data-until; drop them once that moment passes.
 document.querySelectorAll("[data-until]").forEach((el) => {
   if (Date.now() >= Date.parse(el.dataset.until)) el.remove();

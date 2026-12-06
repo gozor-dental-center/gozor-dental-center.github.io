@@ -3,6 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Visitor counts (Google Analytics, clinic Google account). Not loaded for the outside screen
+       (?tv) or speed tests (?bench), so those don't count as visitors. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (!/[?&](tv|bench)\b/.test(location.search)) {
+      var ga = document.createElement("script");
+      ga.async = true;
+      ga.src = "https://www.googletagmanager.com/gtag/js?id=G-WEH1H8HKLP";
+      document.head.appendChild(ga);
+      gtag("js", new Date());
+      gtag("config", "G-WEH1H8HKLP");
+    }
+  </script>
   <title>مركز جذور لطب الأسنان في أسوان | Gozor Dental Center</title>
   <meta name="description" content="مركز جذور لطب الأسنان في أسوان، الرضوان بجوار دار العيون. كشف وتنظيف، حشو تجميلي، علاج جذور، تركيبات، تقويم، زراعة، تبييض، وأسنان أطفال. احجز: 011 22866061.">
   <link rel="canonical" href="https://gozor.net/">
