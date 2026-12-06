@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اعرف مشكلتك من بيتك — مركز جذور لطب الأسنان</title>
+  <meta name="description" content="اعرف مشكلتك وخطتك العلاجية والتكلفة من بيتك: جاوب على أسئلة بسيطة عن أسنانك، والدكتور في مركز جذور بأسوان هيراجع حالتك ويرد عليك على واتساب. الخدمة مجانية.">
+  <link rel="canonical" href="https://gozor.net/kashf.html">
+  <meta property="og:title" content="اعرف مشكلتك وخطتك العلاجية والتكلفة من بيتك — مركز جذور">
+  <meta property="og:description" content="كشف مبدئي أونلاين مجاني: جاوب على الأسئلة، والدكتور هيرد عليك على واتساب.">
+  <meta property="og:image" content="https://gozor.net/assets/logo.png">
+  <meta name="theme-color" content="#102c36">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/booking.css">
+  <link rel="stylesheet" href="assets/kashf.css">
+  <script src="assets/config.js"></script>
+  <script defer src="assets/kashf.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="" width="876" height="595"><span>مركز جذور</span></a>
+      <div class="top-end"><a class="btn btn-sm" href="./">الرجوع للموقع</a></div>
+    </div>
+  </header>
+
+  <main class="wrap kashf">
+    <!-- Intro -->
+    <section id="intro" class="intro">
+      <div class="intro-banner" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="tooth-ill"><path d="M60 14c-10 0-16 6-26 6-13 0-22 9-22 26 0 14 6 22 10 34 4 13 5 28 13 28 9 0 9-24 25-24s16 24 25 24c8 0 9-15 13-28 4-12 10-20 10-34 0-17-9-26-22-26-10 0-16-6-26-6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M44 46c4-5 10-7 16-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <img class="intro-logo" src="assets/logo.png" alt="شعار مركز جذور" width="876" height="595">
+      <h1 class="h1">اعرف مشكلتك وخطتك العلاجية والتكلفة من بيتك</h1>
+      <p class="lede">جاوب على شوية أسئلة بسيطة عن صحتك وشكوى أسنانك، وهيراجع الدكتور حالتك ويتواصل معاك على واتساب. الخدمة مجانية بالكامل.</p>
+      <ul class="intro-meta">
+        <li>خدمة مقدمة من مركز جذور لطب وجراحة الفم والأسنان</li>
+        <li data-clinic="address"></li>
+        <li>للتواصل: <a data-clinic="phone" dir="ltr"></a></li>
+      </ul>
+      <button class="btn btn-solid btn-lg" type="button" id="start">ابدأ<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></svg></button>
+      <p class="soft small">حوالي 3 دقايق · <span id="resume-note" hidden>فيه إجابات محفوظة من المرة اللي فاتت، هتكمل منها.</span></p>
+    </section>
+
+    <!-- Wizard -->
+    <div id="wizard" hidden>
+      <div class="progress" aria-hidden="true"><div class="bar"><i id="bar"></i></div></div>
+      <form id="wiz" class="card" novalidate>
+        <button class="back-link" type="button" id="back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>السابق</button>
+        <div id="page"></div>
+        <p class="err" id="e-page" role="alert"></p>
+        <button class="btn btn-solid btn-lg" type="submit" id="next">التالي</button>
+      </form>
+    </div>
+
+    <!-- Done -->
+    <section id="done" class="card done" hidden aria-live="polite"></section>
+  </main>
+</body>
+</html>
