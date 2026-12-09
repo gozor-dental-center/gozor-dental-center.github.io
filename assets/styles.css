@@ -479,3 +479,19 @@ html.theme-anim h2, html.theme-anim h3, html.theme-anim p, html.theme-anim input
   .offer-text { font-size: 18px; } .offer-tag { font-size: 13px; } .offer-cta { font-size: 16px; padding: 8px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .offer { animation: none; } }
+
+/* Floating WhatsApp button: logo green, bottom corner, above the 3D stage and header. */
+.wa-float {
+  position: fixed; z-index: 30; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px 12px 16px; border-radius: 999px;
+  background: var(--green-deep); color: #fff; text-decoration: none;
+  font: 400 16px/1 var(--font);
+  box-shadow: 0 6px 20px rgba(3, 20, 28, 0.35);
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+.wa-float svg { width: 24px; height: 24px; flex: none; }
+.wa-float:hover { background: var(--green); transform: translateY(-2px); }
+.wa-float:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+html.is-tv .wa-float { display: none; }
+@media (max-width: 560px) { .wa-float { padding: 12px; } .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .wa-float svg { width: 28px; height: 28px; } }
