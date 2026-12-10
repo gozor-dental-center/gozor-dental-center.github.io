@@ -31,6 +31,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Dentist",
+    "@id": "https://gozor.net/#clinic",
     "name": "مركز جذور لطب الأسنان",
     "alternateName": "Gozor Dental Center",
     "url": "https://gozor.net/",
@@ -52,9 +53,12 @@
       "opens": "12:00",
       "closes": "23:00"
     }],
-    "sameAs": ["https://www.facebook.com/profile.php?id=61581561995522"]
+    "areaServed": { "@type": "City", "name": "أسوان" },
+    "availableService": [{"@type":"MedicalProcedure","name":"كشف وتنظيف الأسنان","url":"https://gozor.net/cleaning.html"},{"@type":"MedicalProcedure","name":"الحشو التجميلي","url":"https://gozor.net/fillings.html"},{"@type":"MedicalProcedure","name":"علاج الجذور (حشو العصب)","url":"https://gozor.net/root-canal.html"},{"@type":"MedicalProcedure","name":"التركيبات والتيجان","url":"https://gozor.net/crowns.html"},{"@type":"MedicalProcedure","name":"تقويم الأسنان","url":"https://gozor.net/orthodontics.html"},{"@type":"MedicalProcedure","name":"زراعة الأسنان","url":"https://gozor.net/implants.html"},{"@type":"MedicalProcedure","name":"تبييض الأسنان","url":"https://gozor.net/whitening.html"},{"@type":"MedicalProcedure","name":"أسنان الأطفال","url":"https://gozor.net/kids.html"}],
+    "sameAs": ["https://www.facebook.com/profile.php?id=61581561995522", "https://www.google.com/maps/place/?q=place_id:ChIJnU3T64ZjNhQRn745Nrwp6pM"]
   }
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل علاج العصب مؤلم؟","acceptedAnswer":{"@type":"Answer","text":"يُجرى تحت مخدر موضعي، ويشعر معظم المرضى بضغط بسيط لا بألم. وغالبًا ما يزول بعده الألم الذي كان قبل العلاج."}},{"@type":"Question","name":"ما العمر المناسب للتقويم؟","acceptedAnswer":{"@type":"Answer","text":"لا يوجد عمر واحد يناسب الجميع. يُنصح بأول كشف تقويم للأطفال في سن 7 سنوات تقريبًا، ويمكن للكبار أيضًا إجراء التقويم، والكشف هو ما يحدد التوقيت المناسب."}},{"@type":"Question","name":"كم مرة أحتاج إلى تنظيف الجير؟","acceptedAnswer":{"@type":"Answer","text":"المعتاد مرة كل 6 أشهر، وقد تقل المدة أو تزيد حسب حالة اللثة، ويحدد الطبيب ذلك أثناء الكشف."}},{"@type":"Question","name":"هل يضر التبييض الأسنان؟","acceptedAnswer":{"@type":"Answer","text":"عندما يُجرى تحت إشراف طبي وبعد فحص الأسنان واللثة يكون آمنًا، وقد تحدث حساسية مؤقتة لأيام قليلة."}},{"@type":"Question","name":"هل تناسب الزراعة الجميع؟","acceptedAnswer":{"@type":"Answer","text":"يعتمد ذلك على كمية العظم وحالتك الصحية العامة. نقرر ذلك بعد الكشف والأشعة، وإن لم تكن مناسبة لك نشرح لك البدائل."}},{"@type":"Question","name":"أين يقع مركز جذور لطب الأسنان؟","acceptedAnswer":{"@type":"Answer","text":"في أسوان، بجوار دار العيون، أعلى عطارة ريحانة، الطريق الرئيسي، الرضوان، أسوان. ويمكنك فتح الموقع على خرائط جوجل من زر الخريطة في قسم الحجز."}},{"@type":"Question","name":"ما مواعيد العمل؟","acceptedAnswer":{"@type":"Answer","text":"يوميًا، من 12 ظهرًا حتى 11 مساءً."}},{"@type":"Question","name":"كيف أحجز موعدًا؟","acceptedAnswer":{"@type":"Answer","text":"اتصل بنا أو راسلنا على واتساب على الرقم 011 22866061، أو املأ نموذج الحجز في هذه الصفحة وسيفتح واتساب برسالة جاهزة."}},{"@type":"Question","name":"هل يمكنني معرفة مشكلتي قبل الزيارة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، من خلال الكشف المبدئي أونلاين المجاني: تجيب على أسئلة بسيطة عن حالتك، ويراجعها الطبيب ويرد عليك على واتساب."}}]}</script>
   <meta name="theme-color" content="#e2f2f4">
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="assets/styles.css">
@@ -192,6 +196,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>الجميع، والمعتاد مرة كل 6 أشهر، ويحدد الطبيب ذلك حسب حالتك.</dd></dl>
               <ol class="svc-steps"><li>فحص الأسنان واللثة</li><li>إزالة الجير والتصبغات</li><li>التلميع ونصائح للعناية في المنزل</li></ol>
               <a class="btn btn-solid" href="#book" data-book="كشف وتنظيف">احجز الكشف والتنظيف</a>
+              <a class="btn btn-line" href="cleaning.html">تفاصيل كشف وتنظيف الأسنان</a>
             </article>
             <article class="svc-panel" role="tabpanel" id="svc-2" aria-labelledby="tab-2" tabindex="0">
               <p class="mono svc-idx">02 / 08</p>
@@ -200,6 +205,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>التسوس البسيط والمتوسط، والكسور الصغيرة في السن.</dd></dl>
               <ol class="svc-steps"><li>تنظيف التسوس</li><li>اختيار درجة اللون المطابقة</li><li>بناء الحشو وتلميعه</li></ol>
               <a class="btn btn-solid" href="#book" data-book="حشو تجميلي">احجز موعد الحشو</a>
+              <a class="btn btn-line" href="fillings.html">تفاصيل الحشو التجميلي</a>
             </article>
             <article class="svc-panel" role="tabpanel" id="svc-3" aria-labelledby="tab-3" tabindex="0">
               <p class="mono svc-idx">03 / 08</p>
@@ -208,6 +214,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>الألم المستمر، أو التسوس الذي وصل إلى العصب، أو الخراج.</dd></dl>
               <ol class="svc-steps"><li>تشخيص بالأشعة</li><li>تنظيف وتشكيل القنوات تحت مخدر موضعي</li><li>حشو القنوات وترميم السن</li></ol>
               <a class="btn btn-solid" href="#book" data-book="علاج الجذور (العصب)">احجز كشف العصب</a>
+              <a class="btn btn-line" href="root-canal.html">تفاصيل علاج الجذور (حشو العصب)</a>
             </article>
             <article class="svc-panel" role="tabpanel" id="svc-4" aria-labelledby="tab-4" tabindex="0">
               <p class="mono svc-idx">04 / 08</p>
@@ -216,6 +223,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>السن المكسورة أو الضعيفة، أو تعويض سن مفقودة بجسر.</dd></dl>
               <ol class="svc-steps"><li>تجهيز السن وأخذ المقاس</li><li>تركيبة مؤقتة حتى تجهز التركيبة الدائمة</li><li>تركيب التاج وضبط العضّة</li></ol>
               <a class="btn btn-solid" href="#book" data-book="التركيبات والتيجان">احجز موعد التركيبات</a>
+              <a class="btn btn-line" href="crowns.html">تفاصيل التركيبات والتيجان</a>
             </article>
             <article class="svc-panel" role="tabpanel" id="svc-5" aria-labelledby="tab-5" tabindex="0">
               <p class="mono svc-idx">05 / 08</p>
@@ -224,6 +232,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>تزاحم الأسنان، أو الفراغات بينها، أو العضّة غير المنتظمة. ويُنصح بأول كشف تقويم للأطفال في سن 7 سنوات تقريبًا.</dd></dl>
               <ol class="svc-steps"><li>كشف وأشعة وصور</li><li>خطة تقويم ومدة متوقعة</li><li>تركيب الجهاز ومتابعة دورية</li></ol>
               <a class="btn btn-solid" href="#book" data-book="تقويم الأسنان">احجز كشف التقويم</a>
+              <a class="btn btn-line" href="orthodontics.html">تفاصيل تقويم الأسنان</a>
             </article>
             <article class="svc-panel" role="tabpanel" id="svc-6" aria-labelledby="tab-6" tabindex="0">
               <p class="mono svc-idx">06 / 08</p>
@@ -232,6 +241,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>فقدان سن أو أكثر، ويتحدد ذلك بعد الكشف والأشعة حسب حالة العظم والحالة الصحية العامة.</dd></dl>
               <ol class="svc-steps"><li>كشف وأشعة لتقييم العظم</li><li>وضع الزرعة</li><li>تركيب التاج بعد الالتئام</li></ol>
               <a class="btn btn-solid" href="#book" data-book="زراعة الأسنان">احجز كشف الزراعة</a>
+              <a class="btn btn-line" href="implants.html">تفاصيل زراعة الأسنان</a>
             </article>
             <article class="svc-panel" role="tabpanel" id="svc-7" aria-labelledby="tab-7" tabindex="0">
               <p class="mono svc-idx">07 / 08</p>
@@ -240,6 +250,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>التصبغات الناتجة عن القهوة والشاي والتدخين. وقد تحدث حساسية مؤقتة تزول سريعًا.</dd></dl>
               <ol class="svc-steps"><li>كشف وتنظيف قبل التبييض</li><li>جلسة التبييض</li><li>نصائح للحفاظ على النتيجة</li></ol>
               <a class="btn btn-solid" href="#book" data-book="تبييض الأسنان">احجز موعد التبييض</a>
+              <a class="btn btn-line" href="whitening.html">تفاصيل تبييض الأسنان</a>
             </article>
             <article class="svc-panel" role="tabpanel" id="svc-8" aria-labelledby="tab-8" tabindex="0">
               <p class="mono svc-idx">08 / 08</p>
@@ -248,6 +259,7 @@
               <dl class="svc-facts"><dt>مناسب لـ</dt><dd>الأطفال منذ ظهور أول سن، والفحص الدوري للأسنان اللبنية.</dd></dl>
               <ol class="svc-steps"><li>تعارف وفحص بسيط</li><li>وقاية: فلورايد أو سد الشقوق حسب الحاجة</li><li>علاج التسوس إن وُجد</li></ol>
               <a class="btn btn-solid" href="#book" data-book="أسنان الأطفال">احجز موعدًا لطفلك</a>
+              <a class="btn btn-line" href="kids.html">تفاصيل أسنان الأطفال</a>
             </article>
           </div>
         </div>
@@ -477,6 +489,22 @@
             <summary>هل تناسب الزراعة الجميع؟</summary>
             <p>يعتمد ذلك على كمية العظم وحالتك الصحية العامة. نقرر ذلك بعد الكشف والأشعة، وإن لم تكن مناسبة لك نشرح لك البدائل.</p>
           </details>
+          <details data-reveal>
+            <summary>أين يقع مركز جذور لطب الأسنان؟</summary>
+            <p>في أسوان، بجوار دار العيون، أعلى عطارة ريحانة، الطريق الرئيسي، الرضوان، أسوان. ويمكنك فتح الموقع على خرائط جوجل من زر الخريطة في قسم الحجز.</p>
+          </details>
+          <details data-reveal>
+            <summary>ما مواعيد العمل؟</summary>
+            <p>يوميًا، من 12 ظهرًا حتى 11 مساءً.</p>
+          </details>
+          <details data-reveal>
+            <summary>كيف أحجز موعدًا؟</summary>
+            <p>اتصل بنا أو راسلنا على واتساب على الرقم 011 22866061، أو املأ نموذج الحجز في هذه الصفحة وسيفتح واتساب برسالة جاهزة.</p>
+          </details>
+          <details data-reveal>
+            <summary>هل يمكنني معرفة مشكلتي قبل الزيارة؟</summary>
+            <p>نعم، من خلال الكشف المبدئي أونلاين المجاني: تجيب على أسئلة بسيطة عن حالتك، ويراجعها الطبيب ويرد عليك على واتساب.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -489,10 +517,10 @@
           <h2 id="book-title" class="h2" data-split>احجز موعدك</h2>
           <p class="book-lede">اترك بياناتك واختر الخدمة، وسيفتح واتساب برسالة جاهزة ترسلها إلينا، ثم نؤكد لك الموعد.</p>
           <ul class="contact">
-            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span class="contact-k">الهاتف</span><a data-clinic="phone" data-placeholder="[رقم التليفون]" href="#book">[رقم التليفون]</a></li>
-            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.4"/></svg><span class="contact-k">واتساب</span><a data-clinic="whatsapp" data-placeholder="[رقم الواتساب]" href="#book">[رقم الواتساب]</a></li>
-            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span class="contact-k">العنوان</span><a data-clinic="address" data-placeholder="[عنوان المركز]" href="#book">[عنوان المركز]</a></li>
-            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="contact-k">المواعيد</span><span data-clinic="hours" data-placeholder="[مواعيد العمل]">[مواعيد العمل]</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span class="contact-k">الهاتف</span><a data-clinic="phone" data-placeholder="[رقم التليفون]" href="tel:+201122866061" dir="ltr">011 22866061</a></li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.4"/></svg><span class="contact-k">واتساب</span><a data-clinic="whatsapp" data-placeholder="[رقم الواتساب]" href="https://wa.me/201122866061" target="_blank" rel="noopener" dir="ltr">+20 11 22866061</a></li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span class="contact-k">العنوان</span><a data-clinic="address" data-placeholder="[عنوان المركز]" href="https://www.google.com/maps/search/?api=1&query=Gozor%20Dental%20Center&query_place_id=ChIJnU3T64ZjNhQRn745Nrwp6pM" target="_blank" rel="noopener">بجوار دار العيون، أعلى عطارة ريحانة، الطريق الرئيسي، الرضوان، أسوان</a></li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="contact-k">المواعيد</span><span data-clinic="hours" data-placeholder="[مواعيد العمل]">يوميًا، من 12 ظهرًا حتى 11 مساءً</span></li>
           </ul>
           <a class="btn btn-solid map-btn" data-map-link data-map-only href="#book"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>افتح الموقع على خرائط جوجل</a>
         </div>
@@ -558,6 +586,16 @@
         <a href="#faq">أسئلة شائعة</a>
         <a href="kashf.html">كشف أونلاين مجاني</a>
         <a href="#book">احجز موعدك</a>
+      </nav>
+      <nav class="footer-nav" aria-label="خدماتنا">
+        <a href="cleaning.html">كشف وتنظيف الأسنان</a>
+        <a href="fillings.html">الحشو التجميلي</a>
+        <a href="root-canal.html">علاج الجذور (حشو العصب)</a>
+        <a href="crowns.html">التركيبات والتيجان</a>
+        <a href="orthodontics.html">تقويم الأسنان</a>
+        <a href="implants.html">زراعة الأسنان</a>
+        <a href="whitening.html">تبييض الأسنان</a>
+        <a href="kids.html">أسنان الأطفال</a>
       </nav>
       <p class="mono footer-copy">© 2026 JOZOUR DENTAL CENTER</p>
     </div>
