@@ -243,7 +243,11 @@
     idx = Math.max(0, Math.min(pages.length - 1, idx + step));
     render();
   }
-  $("#start").addEventListener("click", () => { els.intro.hidden = true; els.wizard.hidden = false; idx = 0; render(); });
+  // Analytics: only that someone started / finished / opened WhatsApp, never what they answered.
+  const track = (name, params) => { if (window.gtag) window.gtag("event", name, params || {}); };
+  let counted = {}; // each step counts once per person, even if they go back and edit
+  const countContact = () => { if (!counted.contact) { counted.contact = true; track("contact", { method: "whatsapp_kashf" }); } };
+  $("#start").addEventListener("click", () => { if (!counted.start) { counted.start = true; track("kashf_start"); } els.intro.hidden = true; els.wizard.hidden = false; idx = 0; render(); });
   els.form.addEventListener("submit", (e) => { e.preventDefault(); go(1); });
   els.back.addEventListener("click", () => go(-1));
 
@@ -271,6 +275,7 @@
   function finish() {
     const msg = buildMessage();
     const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    if (!counted.done) { counted.done = true; track("kashf_done"); }
     els.bar.style.width = "100%";
     els.wizard.hidden = true;
     const d = els.done;
@@ -281,13 +286,19 @@
       h("p", { className: "lede", textContent: "إجاباتك جاهزة في رسالة. اضغط الزرار وابعتها، وهيراجع الطبيب المختص حالتك ويتواصل معاك على واتساب. الخدمة حاليًا مجانية بالكامل ومقدمة من الفريق الطبي بالمركز." }),
     );
     const acts = h("div", { className: "done-acts" });
-    const waBtn = h("a", { className: "btn btn-solid btn-lg", href: url, target: "_blank", rel: "noopener", innerHTML: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>ابعت حالتي على واتساب' });
+    // A button, not a link: Analytics records the address of outbound links, and this one holds the patient's answers.
+    const waBtn = h("button", { type: "button", className: "btn btn-solid btn-lg", innerHTML: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>ابعت حالتي على واتساب' });
+    waBtn.addEventListener("click", () => {
+      countContact();
+      const w = window.open(url, "_blank");
+      if (w) w.opener = null; else location.href = url; // in-app browsers that block new tabs
+    });
     acts.append(waBtn);
     // On phones that can share files, send the photo and the text together.
     if (photo && navigator.canShare && navigator.canShare({ files: [photo] })) {
       const share = h("button", { type: "button", className: "btn btn-green btn-lg", textContent: "ابعت الرسالة مع الصورة" });
       share.addEventListener("click", async () => {
-        try { await navigator.share({ files: [photo], text: msg }); } catch {}
+        try { await navigator.share({ files: [photo], text: msg }); countContact(); } catch {}
       });
       acts.append(share);
       acts.append(h("p", { className: "soft small", textContent: "زرار «مع الصورة» هيفتحلك قايمة المشاركة: اختار واتساب وبعدين محادثة مركز جذور (" + (clinic.phone || "") + ")." }));
@@ -305,7 +316,7 @@
     d.append(h("p", { className: "soft small" }, "لو واتساب ما فتحش: انسخ الرسالة وابعتها على ", h("bdi", { dir: "ltr", textContent: clinic.whatsapp || "" }), " "), copy);
 
     const restart = h("button", { type: "button", className: "btn btn-sm", textContent: "ابدأ من الأول لشخص تاني" });
-    restart.addEventListener("click", () => { ans = {}; photo = null; save(); d.hidden = true; els.intro.hidden = false; $("#resume-note").hidden = true; window.scrollTo(0, 0); });
+    restart.addEventListener("click", () => { ans = {}; photo = null; counted = {}; save(); d.hidden = true; els.intro.hidden = false; $("#resume-note").hidden = true; window.scrollTo(0, 0); });
     const edit = h("button", { type: "button", className: "btn btn-sm", textContent: "عدّل إجاباتي" });
     edit.addEventListener("click", () => { d.hidden = true; els.wizard.hidden = false; render(); });
     d.append(h("div", { className: "done-more" }, edit, restart));
@@ -313,6 +324,6 @@
     d.hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
     // Open WhatsApp right away; the button stays for browsers that block pop-ups.
-    if (!photo) window.open(url, "_blank", "noopener");
+    if (!photo) { countContact(); window.open(url, "_blank", "noopener"); }
   }
 })();

@@ -3,6 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Visitor counts (Google Analytics), on the live site only. kashf.js adds "started" / "finished" events.
+       Never send the patient's answers, name or phone here. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (location.hostname === "gozor.net") {
+      var ga = document.createElement("script");
+      ga.async = true;
+      ga.src = "https://www.googletagmanager.com/gtag/js?id=G-WEH1H8HKLP";
+      document.head.appendChild(ga);
+      gtag("js", new Date());
+      gtag("config", "G-WEH1H8HKLP");
+    }
+  </script>
   <title>اعرف مشكلتك من بيتك — مركز جذور لطب الأسنان</title>
   <meta name="description" content="اعرف مشكلتك وخطتك العلاجية والتكلفة من بيتك: جاوب على أسئلة بسيطة عن أسنانك، والدكتور في مركز جذور بأسوان هيراجع حالتك ويرد عليك على واتساب. الخدمة مجانية.">
   <link rel="canonical" href="https://gozor.net/kashf.html">
